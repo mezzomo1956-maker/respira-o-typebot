@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Respiração 4-4-6</title>
+    <style>
+        /* 1. Reset e Configuração Básica */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            height: 100%;
+            width: 100%;
+            overflow: hidden; /* Evita barras de rolagem no iFrame */
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        /* 2. Fundo Gradiente Suave (Pastel Calmante) */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            color: white;
+            text-align: center;
+        }
+
+        /* 3. Container da Animação (Efeito Flutuar) */
+        .container {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            animation: float 6s ease-in-out infinite; /* Flutuar gravidade zero */
+        }
+
+        /* 4. O Círculo Brilhante */
+        .circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.25); /* Translucido */
+            backdrop-filter: blur(10px); /* Efeito de vidro fosco */
+            box-shadow: 0 0 40px rgba(255, 255, 255, 0.6), 
+                        inset 0 0 20px rgba(255, 255, 255, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+            /* A animação de respiração será controlada via JS para sincronia perfeita */
+            transform: scale(1);
+            transition: transform 0.1s linear; 
+        }
+
+        /* Camada extra para brilho externo pulsante */
+        .circle::after {
+            content: '';
+            position: absolute;
+            top: -10px; left: -10px; right: -10px; bottom: -10px;
+            border-radius: 50%;
+            background: inherit;
+            box-shadow: 0 0 60px rgba(255, 255, 255, 0.3);
+            z-index: -1;
+            opacity: 0.6;
+        }
+
+        /* 5. Texto Centralizado */
+        .text {
+            position: absolute;
+            font-size: 1.2rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            color: #fff;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            pointer-events: none;
+            opacity: 1;
+            transition: opacity 0.5s ease;
+            z-index: 20;
+        }
+
+        /* Animações CSS */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Classes de Estado para a Respiração */
+        
+        /* Inspirar (4 segundos) */
+        .circle.inhale {
+            transition: transform 4s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: scale(1.6);
+        }
+
+        /* Segurar (4 segundos) - Com pulsação leve */
+        .circle.hold {
+            transition: transform 0.1s; /* Transição rápida para iniciar o pulse */
+            animation: pulse-hold 2s ease-in-out infinite;
+            transform: scale(1.6);
+        }
+
+        /* Expirar (6 segundos) */
+        .circle.exhale {
+            transition: transform 6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: scale(1);
+        }
+
+        @keyframes pulse-hold {
+            0% { transform: scale(1.6); }
+            50% { transform: scale(1.58); }
+            100% { transform: scale(1.6); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="circle" id="breathCircle"></div>
+        <div class="text" id="breathText">Prepare-se...</div>
+    </div>
+
+    <script>
+        // Configuração dos Tempos (em milissegundos)
+        const INHALE_TIME = 4000;
+        const HOLD_TIME = 4000;
+        const EXHALE_TIME = 6000;
+
+        const circle = document.getElementById('breathCircle');
+        const text = document.getElementById('breathText');
+
+        function breatheAnimation() {
+            // 1. INSPIRAR (4s)
+            text.innerText = "Inspire...";
+            circle.className = 'circle inhale';
+
+            setTimeout(() => {
+                // 2. SEGURAR (4s)
+                text.innerText = "Segure";
+                circle.className = 'circle hold';
+
+                setTimeout(() => {
+                    // 3. EXPIRAR (6s)
+                    text.innerText = "Expire...";
+                    circle.className = 'circle exhale';
+
+                }, HOLD_TIME);
+
+            }, INHALE_TIME);
+        }
+
+        // Inicia o ciclo
+        function startBreathing() {
+            breatheAnimation(); // Executa a primeira vez
+            // Calcula o tempo total do ciclo para repetir
+            const totalCycleTime = INHALE_TIME + HOLD_TIME + EXHALE_TIME;
+            
+            setInterval(breatheAnimation, totalCycleTime);
+        }
+
+        // Começa assim que a página carrega
+        startBreathing();
+    </script>
+
+</body>
+</html>
